@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ENV=local
+      - REDIS_ADDR=redis:6379
+      - STORAGE_TYPE=redis
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
